@@ -1,0 +1,22 @@
+version: "3.9"
+services:
+  backend:
+    build: .
+    env_file: ../.env
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+  db:
+    image: postgres:16-alpine
+    restart: always
+    environment:
+      POSTGRES_DB: agrico
+      POSTGRES_USER: agrico
+      POSTGRES_PASSWORD: agrico123
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+volumes:
+  postgres_data:
